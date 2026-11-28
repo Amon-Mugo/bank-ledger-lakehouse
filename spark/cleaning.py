@@ -68,6 +68,8 @@ def split_valid_and_rejected(
 MISSING_TOKENS = (
     "N/A",
     "NULL",
+    "NAN",
+    '"NAN"',
 )  # Placeholder strings that mean "no value" in the source
 
 EAT_OFFSET = "+03:00"  # Source timestamps without a zone are East Africa Time, except the UTC space format
