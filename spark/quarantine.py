@@ -4,7 +4,9 @@ from pyspark.sql import DataFrame, SparkSession
 from pyspark.sql import functions as F
 from spark.cleaning import REJECT_REASON_COL
 
-QUARANTINE_NAMESPACE = "lakehouse.quarantine"  # used to hold the name of the quarantine namespace
+QUARANTINE_NAMESPACE = (
+    "lakehouse.quarantine"  # used to hold the name of the quarantine namespace
+)
 
 QUARANTINE_TABLE = f"{QUARANTINE_NAMESPACE}.rejected_records"  # table name
 
@@ -38,7 +40,9 @@ def ensure_quarantine_table(spark: SparkSession) -> None:
 
 
 # used to build the quarantine dataframe
-def build_quarantine_frame(rejected: DataFrame, source_table: str, key_column: str) -> DataFrame:
+def build_quarantine_frame(
+    rejected: DataFrame, source_table: str, key_column: str
+) -> DataFrame:
     # key_column is the column identifying the record
     payload_columns = [name for name in rejected.columns if name != REJECT_REASON_COL]
     return rejected.select(
@@ -53,9 +57,15 @@ def build_quarantine_frame(rejected: DataFrame, source_table: str, key_column: s
 
 
 # used to write the quarantine into iceberg quarantine
-def write_quarantine(spark: SparkSession, rejected: DataFrame, source_table: str, key_column: str) -> None:
-    ensure_quarantine_table(spark)  # create lakehouse.quarantine and lakehouse.quarantine.rejected_records if they do not already exist
+def write_quarantine(
+    spark: SparkSession, rejected: DataFrame, source_table: str, key_column: str
+) -> None:
+    ensure_quarantine_table(
+        spark
+    )  # create lakehouse.quarantine and lakehouse.quarantine.rejected_records if they do not already exist
 
     quarantine_frame = build_quarantine_frame(rejected, source_table, key_column)
     # builds the standardized quarantine DataFrame
-    quarantine_frame.writeTo(QUARANTINE_TABLE).overwritePartitions()  # used to write to the iceberg table and replace touched partitions on reruns
+    quarantine_frame.writeTo(QUARANTINE_TABLE).overwrite(
+        F.col("source_table") == source_table
+    )  # atomic replace per source table
