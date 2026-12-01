@@ -7,15 +7,24 @@ import logging
 from pyspark.sql import DataFrame, SparkSession, Window
 from pyspark.sql import functions as F
 
-from spark.cleaning import RejectRule, blank_to_null, required_rule, split_valid_and_rejected
+from spark.cleaning import (
+    RejectRule,
+    _is_missing,
+    blank_to_null,
+    split_valid_and_rejected,
+)
 from spark.quarantine import write_quarantine
 from spark.session import CATALOG_NAME, build_spark_session
 
 logger = logging.getLogger("silver_branches")
 
 SOURCE_NAME = "branches"  # Used to build table name and log messages
-KEY_COLUMN = "branch_code"  # Column used to uniquely identify branches, e.g. branch_code = BR001
-BRONZE_TABLE = f"{CATALOG_NAME}.bronze.{SOURCE_NAME}"  # Iceberg identifier name for bronze table
+KEY_COLUMN = (
+    "branch_code"  # Column used to uniquely identify branches, e.g. branch_code = BR001
+)
+BRONZE_TABLE = (
+    f"{CATALOG_NAME}.bronze.{SOURCE_NAME}"  # Iceberg identifier name for bronze table
+)
 SILVER_NAMESPACE = f"{CATALOG_NAME}.silver"
 SILVER_TABLE = f"{SILVER_NAMESPACE}.{SOURCE_NAME}"
 BATCH_VIEW = "branches_batch"
@@ -23,7 +32,9 @@ BATCH_VIEW = "branches_batch"
 
 # Used for CLI commands
 def _parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Loads bronze branches into silver iceberg tables")
+    parser = argparse.ArgumentParser(
+        description="Loads bronze branches into silver iceberg tables"
+    )
     parser.add_argument("--warehouse", default=None)
     return parser.parse_args()
 
@@ -45,7 +56,10 @@ def _ensure_silver_table(spark: SparkSession) -> None:
 
 # Validation rules
 def _branch_rules() -> list[RejectRule]:
-    return [required_rule("branch_code"), required_rule("name")]
+    return [
+        RejectRule("_missing_branch_code", _is_missing("branch_code")),
+        RejectRule("_missing_name", _is_missing("name")),
+    ]
 
 
 # Used to normalize clean bronze records into the clean silver schema
@@ -61,8 +75,14 @@ def _clean_branches(valid: DataFrame) -> DataFrame:
 
 # Used to deduplicate rows so only the single most recent record per branch_code is kept
 def _latest_per_key(df: DataFrame) -> DataFrame:
-    latest_first = Window.partitionBy(KEY_COLUMN).orderBy(F.col("source_dt").desc(), F.col("_ingested_at").desc())
-    return df.withColumn("_rank", F.row_number().over(latest_first)).filter(F.col("_rank") == 1).drop("_rank")
+    latest_first = Window.partitionBy(KEY_COLUMN).orderBy(
+        F.col("source_dt").desc(), F.col("_ingested_at").desc()
+    )
+    return (
+        df.withColumn("_rank", F.row_number().over(latest_first))
+        .filter(F.col("_rank") == 1)
+        .drop("_rank")
+    )
 
 
 # Used to merge deduplicated branch rows into silver using branch_code as the lookup key
@@ -80,8 +100,12 @@ def _merge_into_silver(spark: SparkSession, batch: DataFrame) -> None:
 # Main orchestration function for the silver branches load
 def load_branches(spark: SparkSession) -> None:
     _ensure_silver_table(spark)  # Builds the silver table if it doesn't exist
-    bronze = spark.table(BRONZE_TABLE)  # Loads the bronze iceberg table into a DataFrame
-    valid, rejected = split_valid_and_rejected(bronze, _branch_rules())  # Splits rows based on the rules
+    bronze = spark.table(
+        BRONZE_TABLE
+    )  # Loads the bronze iceberg table into a DataFrame
+    valid, rejected = split_valid_and_rejected(
+        bronze, _branch_rules()
+    )  # Splits rows based on the rules
     write_quarantine(spark, rejected, SOURCE_NAME, KEY_COLUMN)
     latest = _latest_per_key(_clean_branches(valid))
     _merge_into_silver(spark, latest)
@@ -100,7 +124,9 @@ def load_branches(spark: SparkSession) -> None:
 
 # Entrypoint for the CLI and Spark
 def main() -> None:
-    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
+    logging.basicConfig(
+        level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s"
+    )
     args = _parse_args()
     spark = build_spark_session("silver_branches", warehouse=args.warehouse)
     spark.sparkContext.setLogLevel("WARN")
