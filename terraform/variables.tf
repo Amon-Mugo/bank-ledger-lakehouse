@@ -32,3 +32,39 @@ variable "aws_region" {
   description = "AWS region for all resources."
   default     = "us-east-1"
 }
+
+variable "ingestion_name" {
+  description = "Name of the SSO-assumable ingestion role"
+  type        = string
+  default     = "bank-ledger-lakehouse-ingestion"
+}
+
+variable "emr_execution_role_name" {
+  description = "Name of the EMR Serverless job execution role"
+  type        = string
+  default     = "bank-ledger-lakehouse-emr-execution"
+}
+
+variable "ecr_repository_name" {
+  description = "Name of the ECR repository holding the EMR runtime image"
+  type        = string
+  default     = "bank-ledger-lakehouse-ecr-name"
+}
+
+variable "emr_application_name" {
+  description = "Name of the EMR Serverless application"
+  type        = string
+  default     = "bank-ledger-lakehouse-emr"
+}
+
+variable "emr_image_tag" {
+  description = "Tag of the runtime image used by the EMR Serverless application"
+  type        = string
+  default     = "v1"
+}
+
+variable "glue_database_name" {
+  description = "Glue Data Catalog database for the Iceberg tables"
+  type        = string
+  default     = "bank_ledger_lakehouse_glue_database"
+}
