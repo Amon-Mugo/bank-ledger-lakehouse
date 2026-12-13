@@ -20,6 +20,11 @@ resource "aws_emrserverless_application" "bank_ledger_lakehouse_emr" {
     idle_timeout_minutes = 15
   }
 
+  scheduler_configuration {
+    max_concurrent_runs   = 15
+    queue_timeout_minutes = 360
+  }
+
   #used for cd pipeline to allow image tag updates
   lifecycle {
     ignore_changes = [image_configuration]
