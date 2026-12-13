@@ -1,7 +1,7 @@
 variable "github_oidc_sub_prefix" {
   description = "this allows the ci role to access the github repo"
   type        = string
-  default     = "repo:Amon-Mugo/bank-ledger-lakehouse"
+  default     = "repo:Amon-Mugo@205969589/bank-ledger-lakehouse@1462817133"
 }
 
 data "aws_iam_openid_connect_provider" "github_actions" {
