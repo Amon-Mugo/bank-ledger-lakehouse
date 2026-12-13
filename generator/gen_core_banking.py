@@ -79,12 +79,18 @@ OVERDRAFT_LEVELS = {
     "corporate": [0, 1_000_000, 2_500_000, 5_000_000, 10_000_000],
 }
 BALANCE_LOG_MEAN = {"retail": 9.5, "SME": 12.0, "corporate": 14.0}
-TIER_P = {"retail": [0.70, 0.25, 0.05], "SME": [0.30, 0.50, 0.20], "corporate": [0.05, 0.35, 0.60]}
+TIER_P = {
+    "retail": [0.70, 0.25, 0.05],
+    "SME": [0.30, 0.50, 0.20],
+    "corporate": [0.05, 0.35, 0.60],
+}
 
 CHANNELS = ("M-Pesa", "ATM", "mobile app", "branch", "card POS", "PesaLink")
 CHANNEL_P = np.array([0.38, 0.12, 0.22, 0.08, 0.14, 0.06])
 DR_SHARE = np.array([0.58, 0.97, 0.60, 0.45, 0.97, 0.50])
-CHANNEL_CAP = np.array([250_000, 40_000, 1_000_000, 5_000_000, 500_000, 999_999], dtype=float)
+CHANNEL_CAP = np.array(
+    [250_000, 40_000, 1_000_000, 5_000_000, 500_000, 999_999], dtype=float
+)
 AMOUNT_LOGNORMAL = {  # (mu, sigma) of ln(KES)
     "M-Pesa": (6.6, 1.1),
     "mobile app": (7.6, 1.2),
@@ -93,13 +99,26 @@ AMOUNT_LOGNORMAL = {  # (mu, sigma) of ln(KES)
     "PesaLink": (9.0, 1.1),
 }
 WHOLE_SHILLING_CHANNELS = {"M-Pesa", "ATM", "branch"}
-REF_PREFIX = {"M-Pesa": "", "ATM": "ATM", "mobile app": "APP", "branch": "BRN", "card POS": "POS", "PesaLink": "PLK"}
+REF_PREFIX = {
+    "M-Pesa": "",
+    "ATM": "ATM",
+    "mobile app": "APP",
+    "branch": "BRN",
+    "card POS": "POS",
+    "PesaLink": "PLK",
+}
 TXN_TYPES = {
-    ("M-Pesa", "DR"): (["SEND_MONEY", "PAYBILL", "BUY_GOODS", "AIRTIME", "WITHDRAW_AGENT"], [0.28, 0.24, 0.26, 0.10, 0.12]),
+    ("M-Pesa", "DR"): (
+        ["SEND_MONEY", "PAYBILL", "BUY_GOODS", "AIRTIME", "WITHDRAW_AGENT"],
+        [0.28, 0.24, 0.26, 0.10, 0.12],
+    ),
     ("M-Pesa", "CR"): (["RECEIVE_MONEY", "MPESA_DEPOSIT"], [0.7, 0.3]),
     ("ATM", "DR"): (["ATM_WITHDRAWAL"], [1.0]),
     ("ATM", "CR"): (["ATM_DEPOSIT"], [1.0]),
-    ("mobile app", "DR"): (["TRANSFER_OUT", "BILL_PAYMENT", "AIRTIME"], [0.5, 0.35, 0.15]),
+    ("mobile app", "DR"): (
+        ["TRANSFER_OUT", "BILL_PAYMENT", "AIRTIME"],
+        [0.5, 0.35, 0.15],
+    ),
     ("mobile app", "CR"): (["TRANSFER_IN"], [1.0]),
     ("branch", "DR"): (["CASH_WITHDRAWAL", "CHEQUE_PAYMENT"], [0.8, 0.2]),
     ("branch", "CR"): (["CASH_DEPOSIT", "CHEQUE_DEPOSIT"], [0.8, 0.2]),
@@ -134,7 +153,9 @@ TYPE_POOL = {
     "LOAN_REPAYMENT": "repayment",
 }
 NON_REVERSIBLE_TYPES = ["OPENING_DEPOSIT", "LOAN_DISBURSEMENT", "LOAN_REPAYMENT"]
-HOUR_WEIGHTS = np.array([1, 1, 1, 1, 1, 2, 4, 8, 10, 10, 9, 9, 10, 9, 8, 8, 9, 10, 9, 7, 5, 3, 2, 1.5])
+HOUR_WEIGHTS = np.array(
+    [1, 1, 1, 1, 1, 2, 4, 8, 10, 10, 9, 9, 10, 9, 8, 8, 9, 10, 9, 7, 5, 3, 2, 1.5]
+)
 HOUR_P = HOUR_WEIGHTS / HOUR_WEIGHTS.sum()
 
 STATUS_TRANSITIONS = {
@@ -296,7 +317,18 @@ SURNAMES = [
     "Awuor",
     "Atieno",
 ]
-BUSINESS_WORDS = ["Traders", "Enterprises", "Logistics", "Agencies", "Supplies", "Investments", "Holdings", "Hardware", "Distributors", "Farmers"]
+BUSINESS_WORDS = [
+    "Traders",
+    "Enterprises",
+    "Logistics",
+    "Agencies",
+    "Supplies",
+    "Investments",
+    "Holdings",
+    "Hardware",
+    "Distributors",
+    "Farmers",
+]
 MERCHANTS = [
     "NAIVAS SUPERMARKET",
     "QUICKMART",
@@ -317,7 +349,19 @@ MERCHANTS = [
     "LITTLE CAB",
     "DECATHLON",
 ]
-BILLERS = ["KPLC PREPAID", "KPLC POSTPAID", "NAIROBI WATER", "DSTV", "ZUKU", "SAFARICOM HOME FIBRE", "NHIF", "NSSF", "KRA", "STARTIMES", "GOTV"]
+BILLERS = [
+    "KPLC PREPAID",
+    "KPLC POSTPAID",
+    "NAIROBI WATER",
+    "DSTV",
+    "ZUKU",
+    "SAFARICOM HOME FIBRE",
+    "NHIF",
+    "NSSF",
+    "KRA",
+    "STARTIMES",
+    "GOTV",
+]
 EMAIL_BIZ_DOMAIN = ".co.ke"
 
 # Orphan FK id shapes: column -> (prefix, width, base, span). Bases sit far above real id ranges.
@@ -341,7 +385,14 @@ DEFECT_MULTIPLIERS = {  # rate = --defect-rate * multiplier (default 1%..5%)
     "out_of_order_update": 0.5,
     "test_record": 0.5,
 }
-TS_VARIANTS = ("utc_iso_z", "eat_naive_dmy", "us_12h_naive", "epoch_seconds", "utc_naive_space", "compact_eat")
+TS_VARIANTS = (
+    "utc_iso_z",
+    "eat_naive_dmy",
+    "us_12h_naive",
+    "epoch_seconds",
+    "utc_naive_space",
+    "compact_eat",
+)
 DATE_VARIANTS = ("dmy_slash", "dmy_mon", "compact", "mdy_slash")
 CURRENCY_VARIANTS = {"KES": ["Ksh", "KSH", "Kes"], "USD": ["usd", "Usd", "US$"]}
 MANIFEST_COLUMNS = [
@@ -370,7 +421,9 @@ class SimParams:
     loans: int = 5_000
     txns_total: int = 3_000_000  # per 365 days
     new_account_rate: float = 0.001  # of live accounts, per day
-    customer_growth_share: float = 0.10  # share of final customers created during the run
+    customer_growth_share: float = (
+        0.10  # share of final customers created during the run
+    )
     update_rate: float = 0.01  # account update events per live account per day
     delete_rate: float = 0.0001  # hard deletes per live account per day
     usd_share_non_primary: float = 0.25
@@ -380,7 +433,9 @@ class SimParams:
     fail_rate: float = 0.015
     new_loan_share: float = 0.20
     p_miss: float = 0.24  # monthly P(current -> overdue), x per-loan risk
-    p_extra_payment: float = 0.022  # daily P of an ad-hoc part-payment (current/overdue loans)
+    p_extra_payment: float = (
+        0.022  # daily P of an ad-hoc part-payment (current/overdue loans)
+    )
     p_cure: float = 0.45
     p_recover: float = 0.08
     p_writeoff: float = 0.04
@@ -404,7 +459,9 @@ def format_ts(day, offsets_sec) -> np.ndarray:
 
 
 def format_dates(ordinals) -> np.ndarray:
-    return np.array([date.fromordinal(int(o)).isoformat() for o in ordinals], dtype=object)
+    return np.array(
+        [date.fromordinal(int(o)).isoformat() for o in ordinals], dtype=object
+    )
 
 
 _CODE_ALPHABET = np.array(list("ABCDEFGHJKLMNPQRSTUVWXYZ23456789"))
@@ -425,7 +482,9 @@ def annuity_installment(principal: float, annual_rate_pct: float, tenor: int) ->
     return principal * r / (1.0 - (1.0 + r) ** -tenor)
 
 
-def balance_after_k(principal: float, annual_rate_pct: float, tenor: int, k: int) -> float:
+def balance_after_k(
+    principal: float, annual_rate_pct: float, tenor: int, k: int
+) -> float:
     r = annual_rate_pct / 1200.0
     a = annuity_installment(principal, annual_rate_pct, tenor)
     if r == 0:
@@ -438,7 +497,9 @@ def apply_payment(outstanding: float, amount: float, annual_rate_pct: float) -> 
     return max(0.0, outstanding - max(0.0, amount - interest))
 
 
-def running_balance(acct_sorted: np.ndarray, signed: np.ndarray, start_per_row: np.ndarray) -> np.ndarray:
+def running_balance(
+    acct_sorted: np.ndarray, signed: np.ndarray, start_per_row: np.ndarray
+) -> np.ndarray:
     """Per-account running balance; rows sorted by (account, posting order).
     `start_per_row` is each row's account balance at the start of the day."""
     n = signed.size
@@ -474,7 +535,14 @@ def write_jsonl(df: pd.DataFrame, path: Path) -> None:
     arrays = [df[c].to_numpy(dtype=object) for c in cols]
     with open(path, "w", encoding="utf-8", newline="\n") as fh:
         for row in zip(*arrays):
-            fh.write(json.dumps(dict(zip(cols, row)), default=_json_default, ensure_ascii=False, separators=(",", ":")))
+            fh.write(
+                json.dumps(
+                    dict(zip(cols, row)),
+                    default=_json_default,
+                    ensure_ascii=False,
+                    separators=(",", ":"),
+                )
+            )
             fh.write("\n")
 
 
@@ -513,7 +581,13 @@ class ColumnStore:
         return pd.DataFrame({c: self.cols[c][idx] for c in columns})
 
 
-def cdc_frame(store: ColumnStore, columns: Sequence[str], idx: np.ndarray, op: str, change_ts: np.ndarray) -> pd.DataFrame:
+def cdc_frame(
+    store: ColumnStore,
+    columns: Sequence[str],
+    idx: np.ndarray,
+    op: str,
+    change_ts: np.ndarray,
+) -> pd.DataFrame:
     df = store.frame(idx, columns)
     df.insert(0, "change_ts", change_ts)
     df.insert(0, "op", op)
@@ -530,7 +604,9 @@ class TableSpec:
     pk: str
     columns: Tuple[str, ...]
     cdc: bool = False
-    extras: Tuple[str, ...] = ()  # carried through but not defect targets (drift column)
+    extras: Tuple[
+        str, ...
+    ] = ()  # carried through but not defect targets (drift column)
     required: Tuple[str, ...] = ()
     fks: Tuple[str, ...] = ()
     ts_cols: Tuple[str, ...] = ()
@@ -551,12 +627,36 @@ class TableSpec:
 
     @property
     def frame_columns(self) -> List[str]:
-        return (["op", "change_ts"] if self.cdc else []) + list(self.columns) + list(self.extras)
+        return (
+            (["op", "change_ts"] if self.cdc else [])
+            + list(self.columns)
+            + list(self.extras)
+        )
 
 
 BRANCH_COLS = ("branch_code", "name", "county")
-CUSTOMER_COLS = ("customer_id", "full_name", "national_id", "dob", "phone", "email", "county", "segment", "kyc_status", "created_at")
-ACCOUNT_COLS = ("account_id", "customer_id", "product_type", "branch_code", "currency", "status", "overdraft_limit", "opened_at")
+CUSTOMER_COLS = (
+    "customer_id",
+    "full_name",
+    "national_id",
+    "dob",
+    "phone",
+    "email",
+    "county",
+    "segment",
+    "kyc_status",
+    "created_at",
+)
+ACCOUNT_COLS = (
+    "account_id",
+    "customer_id",
+    "product_type",
+    "branch_code",
+    "currency",
+    "status",
+    "overdraft_limit",
+    "opened_at",
+)
 TXN_COLS = (
     "txn_id",
     "account_id",
@@ -571,7 +671,18 @@ TXN_COLS = (
     "status",
     "reference",
 )
-LOAN_COLS = ("loan_id", "customer_id", "account_id", "principal", "rate", "tenor_months", "disbursed_at", "status", "days_past_due", "outstanding")
+LOAN_COLS = (
+    "loan_id",
+    "customer_id",
+    "account_id",
+    "principal",
+    "rate",
+    "tenor_months",
+    "disbursed_at",
+    "status",
+    "days_past_due",
+    "outstanding",
+)
 REPAYMENT_COLS = ("repayment_id", "loan_id", "paid_at", "amount")
 
 SPECS: Dict[str, TableSpec] = {
@@ -591,13 +702,27 @@ SPECS: Dict[str, TableSpec] = {
         "customer_id",
         CUSTOMER_COLS,
         cdc=True,
-        required=("full_name", "national_id", "dob", "phone", "county", "segment", "kyc_status", "created_at"),
+        required=(
+            "full_name",
+            "national_id",
+            "dob",
+            "phone",
+            "county",
+            "segment",
+            "kyc_status",
+            "created_at",
+        ),
         ts_cols=("created_at", "change_ts"),
         date_cols=("dob",),
         phone_cols=("phone",),
         name_cols=("full_name",),
         id_prefix="C",
-        test_overrides={"full_name": "TEST USER", "national_id": "00000000", "phone": "+254700000000", "email": "test@test.com"},
+        test_overrides={
+            "full_name": "TEST USER",
+            "national_id": "00000000",
+            "phone": "+254700000000",
+            "email": "test@test.com",
+        },
     ),
     "accounts": TableSpec(
         "accounts",
@@ -606,7 +731,14 @@ SPECS: Dict[str, TableSpec] = {
         ACCOUNT_COLS,
         cdc=True,
         extras=("account_tier",),
-        required=("customer_id", "product_type", "branch_code", "currency", "status", "opened_at"),
+        required=(
+            "customer_id",
+            "product_type",
+            "branch_code",
+            "currency",
+            "status",
+            "opened_at",
+        ),
         fks=("customer_id", "branch_code"),
         ts_cols=("opened_at", "change_ts"),
         amount_str_cols=("overdraft_limit",),
@@ -619,7 +751,16 @@ SPECS: Dict[str, TableSpec] = {
         "jsonl",
         "txn_id",
         TXN_COLS,
-        required=("account_id", "txn_ts", "amount", "currency", "direction", "channel", "txn_type", "status"),
+        required=(
+            "account_id",
+            "txn_ts",
+            "amount",
+            "currency",
+            "direction",
+            "channel",
+            "txn_type",
+            "status",
+        ),
         fks=("account_id",),
         ts_cols=("txn_ts",),
         name_cols=("counterparty",),
@@ -636,14 +777,28 @@ SPECS: Dict[str, TableSpec] = {
         "loan_id",
         LOAN_COLS,
         cdc=True,
-        required=("customer_id", "account_id", "principal", "rate", "tenor_months", "disbursed_at", "status"),
+        required=(
+            "customer_id",
+            "account_id",
+            "principal",
+            "rate",
+            "tenor_months",
+            "disbursed_at",
+            "status",
+        ),
         fks=("customer_id", "account_id"),
         ts_cols=("disbursed_at", "change_ts"),
         nonpos_cols=("principal",),
         null_variants=(None,),
         id_prefix="LN",
         test_overrides={"principal": 1.0},
-        dtypes={"principal": "float64", "rate": "float64", "tenor_months": "Int64", "days_past_due": "Int64", "outstanding": "float64"},
+        dtypes={
+            "principal": "float64",
+            "rate": "float64",
+            "tenor_months": "Int64",
+            "days_past_due": "Int64",
+            "outstanding": "float64",
+        },
     ),
     "loan_repayments": TableSpec(
         "loan_repayments",
@@ -704,7 +859,9 @@ def resolve_rates(defect_rate: float, overrides: Dict[str, float]) -> Dict[str, 
 class DefectInjector:
     """Injects messiness into one daily frame and logs ground truth to the manifest."""
 
-    def __init__(self, rng: np.random.Generator, rates: Dict[str, float], manifest_path: Path):
+    def __init__(
+        self, rng: np.random.Generator, rates: Dict[str, float], manifest_path: Path
+    ):
         self.rng = rng
         self.rates = rates
         self._rows: List[tuple] = []
@@ -717,9 +874,36 @@ class DefectInjector:
         self.total_logged = 0
 
     # ---- manifest ----------------------------------------------------------------------
-    def log(self, category: str, dt: str, table: str, file: str, keys, refs, field_name: str, defect_type: str, details, originals, injected) -> None:
+    def log(
+        self,
+        category: str,
+        dt: str,
+        table: str,
+        file: str,
+        keys,
+        refs,
+        field_name: str,
+        defect_type: str,
+        details,
+        originals,
+        injected,
+    ) -> None:
         for k, r, det, o, i in zip(keys, refs, details, originals, injected):
-            self._rows.append((category, dt, table, file, k, r, field_name, defect_type, det, value_to_str(o), value_to_str(i)))
+            self._rows.append(
+                (
+                    category,
+                    dt,
+                    table,
+                    file,
+                    k,
+                    r,
+                    field_name,
+                    defect_type,
+                    det,
+                    value_to_str(o),
+                    value_to_str(i),
+                )
+            )
 
     def flush(self) -> None:
         for row in self._rows:
@@ -748,7 +932,9 @@ class DefectInjector:
         for i, p in enumerate(pick):
             v = variants[p]
             new[i] = v
-            detail.append("null" if v is None else ("empty" if v == "" else f"literal:{v}"))
+            detail.append(
+                "null" if v is None else ("empty" if v == "" else f"literal:{v}")
+            )
         return new, detail
 
     def _t_orphan(self, spec: TableSpec, col: str, old: np.ndarray):
@@ -765,13 +951,20 @@ class DefectInjector:
             parsed = pd.to_datetime(series, format=DATE_OUT_FMT)
             variants = DATE_VARIANTS
             pick = self.rng.integers(0, len(variants), n)
-            fmts = {"dmy_slash": "%d/%m/%Y", "dmy_mon": "%d-%b-%Y", "compact": "%Y%m%d", "mdy_slash": "%m/%d/%Y"}
+            fmts = {
+                "dmy_slash": "%d/%m/%Y",
+                "dmy_mon": "%d-%b-%Y",
+                "compact": "%Y%m%d",
+                "mdy_slash": "%m/%d/%Y",
+            }
             for vi, name in enumerate(variants):
                 m = pick == vi
                 if m.any():
                     out[m] = parsed[m].dt.strftime(fmts[name]).to_numpy(dtype=object)
         else:
-            utc = pd.to_datetime(series, format=TS_PARSE_FMT, utc=True).dt.tz_localize(None)
+            utc = pd.to_datetime(series, format=TS_PARSE_FMT, utc=True).dt.tz_localize(
+                None
+            )
             eat = utc + pd.Timedelta(hours=3)
             variants = TS_VARIANTS
             pick = self.rng.integers(0, len(variants), n)
@@ -786,7 +979,9 @@ class DefectInjector:
                 elif name == "us_12h_naive":
                     vals = eat[m].dt.strftime("%m/%d/%Y %I:%M:%S %p")
                 elif name == "epoch_seconds":
-                    vals = ((utc[m] - pd.Timestamp("1970-01-01")) // pd.Timedelta(seconds=1)).astype(str)
+                    vals = (
+                        (utc[m] - pd.Timestamp("1970-01-01")) // pd.Timedelta(seconds=1)
+                    ).astype(str)
                 elif name == "utc_naive_space":
                     vals = utc[m].dt.strftime("%Y-%m-%d %H:%M:%S")
                 else:
@@ -821,9 +1016,18 @@ class DefectInjector:
             if k == 3 and " " in s:
                 cand = s.replace(" ", "  ", 1)
             if cand == s:  # transform was a no-op: pad instead
-                cand, k = " " * int(self.rng.integers(1, 4)) + s + " " * int(self.rng.integers(0, 3)), 2
+                cand, k = (
+                    " " * int(self.rng.integers(1, 4))
+                    + s
+                    + " " * int(self.rng.integers(0, 3)),
+                    2,
+                )
             elif k == 2:
-                cand = " " * int(self.rng.integers(1, 4)) + s + " " * int(self.rng.integers(0, 3))
+                cand = (
+                    " " * int(self.rng.integers(1, 4))
+                    + s
+                    + " " * int(self.rng.integers(0, 3))
+                )
             new[i] = cand
             detail.append(names[k])
         return new, detail
@@ -855,7 +1059,9 @@ class DefectInjector:
         return new, ["zero" if z else "negative" for z in zero]
 
     # ---- one cell-level defect pass ----------------------------------------------------
-    def _cell_pass(self, defect_type, transform, spec, cols, data, touched, keys, refs, dt, label):
+    def _cell_pass(
+        self, defect_type, transform, spec, cols, data, touched, keys, refs, dt, label
+    ):
         rate = self.rates[defect_type]
         n = len(keys)
         if not cols or rate <= 0 or n == 0:
@@ -873,14 +1079,32 @@ class DefectInjector:
             new, detail = transform(spec, col, old)
             data[col][rr] = new
             touched[col][rr] = True
-            self.log("messiness", dt, spec.name, label, keys[rr], refs[rr], col, defect_type, detail, old, new)
+            self.log(
+                "messiness",
+                dt,
+                spec.name,
+                label,
+                keys[rr],
+                refs[rr],
+                col,
+                defect_type,
+                detail,
+                old,
+                new,
+            )
 
     # ---- public entry point ------------------------------------------------------------
-    def inject(self, spec: TableSpec, df: pd.DataFrame, dt: str, label: str, is_last_day: bool) -> pd.DataFrame:
+    def inject(
+        self, spec: TableSpec, df: pd.DataFrame, dt: str, label: str, is_last_day: bool
+    ) -> pd.DataFrame:
         order = list(df.columns)
         data = {c: df[c].to_numpy(dtype=object, copy=True) for c in order}
         keys = np.array([str(x) for x in data[spec.pk]], dtype=object)
-        refs = np.array([str(x) for x in data["change_ts"]], dtype=object) if spec.cdc else np.full(len(keys), "", dtype=object)
+        refs = (
+            np.array([str(x) for x in data["change_ts"]], dtype=object)
+            if spec.cdc
+            else np.full(len(keys), "", dtype=object)
+        )
 
         # 1) release rows held back from the previous day (out-of-order arrival)
         n_front = 0
@@ -910,7 +1134,12 @@ class DefectInjector:
             cand = cand[cand >= n_front]
             sel = cand[self.rng.random(cand.size) < self.rates["out_of_order_update"]]
             if sel.size:
-                self.held[spec.name] = ({c: data[c][sel].copy() for c in order}, keys[sel].copy(), refs[sel].copy(), dt)
+                self.held[spec.name] = (
+                    {c: data[c][sel].copy() for c in order},
+                    keys[sel].copy(),
+                    refs[sel].copy(),
+                    dt,
+                )
                 keep = np.ones(len(keys), dtype=bool)
                 keep[sel] = False
                 data = {c: v[keep] for c, v in data.items()}
@@ -921,7 +1150,13 @@ class DefectInjector:
         k = int(self.rng.binomial(n_real, self.rates["test_record"])) if n_real else 0
         if k:
             src = self.rng.integers(0, n_real, k)
-            ids = np.array([f"{spec.id_prefix}TEST{self._test_seq[spec.name] + i + 1:06d}" for i in range(k)], dtype=object)
+            ids = np.array(
+                [
+                    f"{spec.id_prefix}TEST{self._test_seq[spec.name] + i + 1:06d}"
+                    for i in range(k)
+                ],
+                dtype=object,
+            )
             self._test_seq[spec.name] += k
             new = {c: data[c][src].copy() for c in order}
             new[spec.pk] = ids
@@ -932,7 +1167,19 @@ class DefectInjector:
             data = {c: np.concatenate([data[c], new[c]]) for c in order}
             keys = np.concatenate([keys, ids])
             refs = np.concatenate([refs, refs[src]])
-            self.log("messiness", dt, spec.name, label, ids, refs[n_real:], "*", "test_record", ["dummy_row"] * k, [""] * k, ids)
+            self.log(
+                "messiness",
+                dt,
+                spec.name,
+                label,
+                ids,
+                refs[n_real:],
+                "*",
+                "test_record",
+                ["dummy_row"] * k,
+                [""] * k,
+                ids,
+            )
         touched = {c: np.zeros(len(keys), dtype=bool) for c in order}
         if k:
             for c in order:
@@ -951,14 +1198,26 @@ class DefectInjector:
             ("nonpositive_amount", self._t_nonpositive, spec.nonpos_cols),
         )
         for defect_type, fn, cols in passes:
-            self._cell_pass(defect_type, fn, spec, list(cols), data, touched, keys, refs, dt, label)
+            self._cell_pass(
+                defect_type, fn, spec, list(cols), data, touched, keys, refs, dt, label
+            )
 
         # 5) exact duplicate rows (appended at the end of the file)
         dup = self._pick(len(keys), self.rates["duplicate_row"])
         if dup.size:
             data = {c: np.concatenate([data[c], data[c][dup]]) for c in order}
             self.log(
-                "messiness", dt, spec.name, label, keys[dup], refs[dup], "*", "duplicate_row", ["exact_copy"] * dup.size, [""] * dup.size, keys[dup]
+                "messiness",
+                dt,
+                spec.name,
+                label,
+                keys[dup],
+                refs[dup],
+                "*",
+                "duplicate_row",
+                ["exact_copy"] * dup.size,
+                [""] * dup.size,
+                keys[dup],
             )
         return pd.DataFrame(data, columns=order)
 
@@ -976,7 +1235,11 @@ class Config:
     out_dir: Path
     rate_overrides: Dict[str, float]
     schema_drift: bool = True
-    drift_days: Tuple[int, int, int] = (0, 0, 0)  # (new column, rename, type change) day indexes
+    drift_days: Tuple[int, int, int] = (
+        0,
+        0,
+        0,
+    )  # (new column, rename, type change) day indexes
 
 
 class Generator:
@@ -989,7 +1252,9 @@ class Generator:
         cfg.out_dir.mkdir(parents=True, exist_ok=True)
         rates = resolve_rates(cfg.defect_rate, cfg.rate_overrides)
         self.rates = rates
-        self.injector = DefectInjector(np.random.default_rng(inj_ss), rates, cfg.out_dir / "defects_manifest.csv")
+        self.injector = DefectInjector(
+            np.random.default_rng(inj_ss), rates, cfg.out_dir / "defects_manifest.csv"
+        )
         self.row_counts: Counter = Counter()
         self.txn_seq = 0
         self.repay_seq = 0
@@ -1001,7 +1266,9 @@ class Generator:
         self._build_reference_data()
         self._size_population()
         obj = "O"
-        self.customers = ColumnStore({**{c: obj for c in CUSTOMER_COLS}, "primary_acct": "i8"})
+        self.customers = ColumnStore(
+            {**{c: obj for c in CUSTOMER_COLS}, "primary_acct": "i8"}
+        )
         self.accounts = ColumnStore(
             {
                 **{c: obj for c in ACCOUNT_COLS},
@@ -1039,7 +1306,11 @@ class Generator:
         rng = self.rng
         codes = [f"BR{i + 1:03d}" for i in range(len(BRANCH_DEFS))]
         self.branches_df = pd.DataFrame(
-            {"branch_code": codes, "name": [f"{b[0]} Branch" for b in BRANCH_DEFS], "county": [b[1] for b in BRANCH_DEFS]}
+            {
+                "branch_code": codes,
+                "name": [f"{b[0]} Branch" for b in BRANCH_DEFS],
+                "county": [b[1] for b in BRANCH_DEFS],
+            }
         )
         self.branch_codes = np.array(codes, dtype=object)
         weights = np.array([b[2] for b in BRANCH_DEFS], dtype=float)
@@ -1057,7 +1328,13 @@ class Generator:
         self.county_names = np.array(list(county_w.keys()), dtype=object)
         cw = np.array(list(county_w.values()), dtype=float)
         self.county_p = cw / cw.sum()
-        persons = [f"{FIRST_NAMES[a]} {SURNAMES[b]}" for a, b in zip(rng.integers(0, len(FIRST_NAMES), 3000), rng.integers(0, len(SURNAMES), 3000))]
+        persons = [
+            f"{FIRST_NAMES[a]} {SURNAMES[b]}"
+            for a, b in zip(
+                rng.integers(0, len(FIRST_NAMES), 3000),
+                rng.integers(0, len(SURNAMES), 3000),
+            )
+        ]
         self.pools = {
             "person": np.array(persons, dtype=object),
             "merchant": np.array(MERCHANTS, dtype=object),
@@ -1124,7 +1401,9 @@ class Generator:
         return np.where(usd, np.maximum(np.round(kes / KES_PER_USD, 2), 1.0), kes)
 
     # ---- entity creation ---------------------------------------------------------------
-    def _create_customers(self, n: int, created_ts: np.ndarray, snapshot: bool) -> np.ndarray:
+    def _create_customers(
+        self, n: int, created_ts: np.ndarray, snapshot: bool
+    ) -> np.ndarray:
         rng = self.rng
         seg = rng.choice(SEGMENTS, size=n, p=SEG_P)
         first = rng.choice(FIRST_NAMES, size=n)
@@ -1141,20 +1420,31 @@ class Generator:
                 biz = str(rng.choice(BUSINESS_WORDS))
                 names.append(f"{ln} {biz} {self.fake.company_suffix()}")
                 emails.append(f"info@{slug}{biz.lower()}{EMAIL_BIZ_DOMAIN}")
-                nids[i] = f"CPR/{int(rng.integers(1995, 2024))}/{int(rng.integers(0, 1_000_000)):06d}"
-                dob[i] = date.fromordinal(ref_ord - int(rng.integers(365, 365 * 30))).isoformat()
+                nids[i] = (
+                    f"CPR/{int(rng.integers(1995, 2024))}/{int(rng.integers(0, 1_000_000)):06d}"
+                )
+                dob[i] = date.fromordinal(
+                    ref_ord - int(rng.integers(365, 365 * 30))
+                ).isoformat()
             else:
                 if seg[i] == "SME" and rng.random() < 0.4:
                     names.append(f"{ln} {rng.choice(BUSINESS_WORDS)}")
                 else:
                     names.append(f"{first[i]} {ln}")
-                emails.append(f"{str(first[i]).lower()}.{slug}{int(rng.integers(1, 99))}@{domain}")
+                emails.append(
+                    f"{str(first[i]).lower()}.{slug}{int(rng.integers(1, 99))}@{domain}"
+                )
                 age = float(np.clip(rng.normal(36, 11), 18, 80))
                 dob[i] = date.fromordinal(ref_ord - int(age * 365.25)).isoformat()
         lead = rng.choice(["7", "1"], size=n, p=[0.88, 0.12])
-        phones = [f"+254{d}{int(x):08d}" for d, x in zip(lead, rng.integers(0, 100_000_000, n))]
+        phones = [
+            f"+254{d}{int(x):08d}"
+            for d, x in zip(lead, rng.integers(0, 100_000_000, n))
+        ]
         kyc_p = [0.86, 0.08, 0.03, 0.03] if snapshot else [0.50, 0.45, 0.03, 0.02]
-        kyc = rng.choice(["verified", "pending", "rejected", "expired"], size=n, p=kyc_p)
+        kyc = rng.choice(
+            ["verified", "pending", "rejected", "expired"], size=n, p=kyc_p
+        )
         county = rng.choice(self.county_names, size=n, p=self.county_p)
         ids = [f"C{self.cust_seq + i + 1:07d}" for i in range(n)]
         self.cust_seq += n
@@ -1174,7 +1464,13 @@ class Generator:
             }
         )
 
-    def _create_accounts(self, cust_rows: np.ndarray, is_primary: np.ndarray, opened_at: np.ndarray, snapshot: bool) -> np.ndarray:
+    def _create_accounts(
+        self,
+        cust_rows: np.ndarray,
+        is_primary: np.ndarray,
+        opened_at: np.ndarray,
+        snapshot: bool,
+    ) -> np.ndarray:
         rng, cu = self.rng, self.customers
         n = len(cust_rows)
         seg = cu["segment"][cust_rows]
@@ -1193,7 +1489,11 @@ class Generator:
             codes, p = self.county_branches[cty]
             branch[m] = rng.choice(codes, size=int(m.sum()), p=p)
         if snapshot:
-            status = rng.choice(["active", "dormant", "frozen", "closed"], size=n, p=[0.90, 0.06, 0.015, 0.025]).astype(object)
+            status = rng.choice(
+                ["active", "dormant", "frozen", "closed"],
+                size=n,
+                p=[0.90, 0.06, 0.015, 0.025],
+            ).astype(object)
         else:
             status = np.full(n, "active", dtype=object)
         overdraft = np.zeros(n)
@@ -1209,7 +1509,9 @@ class Generator:
             k = int(m.sum())
             if k:
                 balance[m] = rng.lognormal(BALANCE_LOG_MEAN[s], 1.0, k)
-                tier[m] = rng.choice(["basic", "standard", "premium"], size=k, p=TIER_P[s])
+                tier[m] = rng.choice(
+                    ["basic", "standard", "premium"], size=k, p=TIER_P[s]
+                )
                 segf[m] = SEG_AMOUNT_FACTOR[s]
         balance *= np.where(product == "fixed_deposit", 5.0, 1.0)
         balance = np.round(np.where(usd, balance / KES_PER_USD, balance), 2)
@@ -1268,7 +1570,9 @@ class Generator:
         tenor = rng.choice(TENORS, size=n, p=TENOR_P)
         sec = self._intraday(n)
         if snapshot:
-            elapsed = np.floor(rng.random(n) * tenor * 0.6).astype(int)  # months since disbursal
+            elapsed = np.floor(rng.random(n) * tenor * 0.6).astype(
+                int
+            )  # months since disbursal
             matured = rng.random(n) < 0.04  # a few already repaid
             elapsed[matured] = tenor[matured]
             days_ago = np.maximum(20, elapsed * 30 + rng.integers(0, 30, n))
@@ -1284,7 +1588,12 @@ class Generator:
         dpd = np.zeros(n, dtype="int64")
         k_paid = np.zeros(n, dtype="int64")
         outstanding = principal.copy()
-        installment = np.array([annuity_installment(p, r, int(t)) for p, r, t in zip(principal, rate, tenor)])
+        installment = np.array(
+            [
+                annuity_installment(p, r, int(t))
+                for p, r, t in zip(principal, rate, tenor)
+            ]
+        )
         if snapshot:
             months = days_ago // 30
             u = rng.random(n)
@@ -1302,7 +1611,9 @@ class Generator:
                     status[i], dpd[i] = "default", int(rng.integers(91, 361))
                     k = max(0, m - -(-int(dpd[i]) // 30))
                 k_paid[i] = k
-                outstanding[i] = balance_after_k(principal[i], rate[i], int(tenor[i]), k)
+                outstanding[i] = balance_after_k(
+                    principal[i], rate[i], int(tenor[i]), k
+                )
         acct_rows = cu["primary_acct"][cust_rows]
         ids = [f"LN{10_000_001 + self.loan_seq + i:08d}" for i in range(n)]
         self.loan_seq += n
@@ -1371,7 +1682,11 @@ class Generator:
         expected = float(st["lam"][active].sum())
         days_left = self.cfg.days - self.day_index
         remaining = max(0.0, self.target_txns * 0.96 - self.base_produced)
-        scale = float(np.clip(remaining / days_left / expected, 0.2, 5.0)) if expected > 0 else 0.0
+        scale = (
+            float(np.clip(remaining / days_left / expected, 0.2, 5.0))
+            if expected > 0
+            else 0.0
+        )
         counts = rng.poisson(st["lam"][active] * scale)
         self.base_produced += int(counts.sum())
         rows = np.repeat(active, counts)
@@ -1429,7 +1744,10 @@ class Generator:
 
     def _reversals_and_corrections(self) -> List[dict]:
         rng, parts = self.rng, []
-        for kind, rate in (("reversal", SIM.reversal_rate), ("correction", SIM.correction_rate)):
+        for kind, rate in (
+            ("reversal", SIM.reversal_rate),
+            ("correction", SIM.correction_rate),
+        ):
             for entry in self.pool:
                 avail = np.flatnonzero(~entry["used"])
                 k = int(rng.binomial(avail.size, rate / POOL_DAYS)) if avail.size else 0
@@ -1442,8 +1760,13 @@ class Generator:
                 if kind == "reversal":
                     amount, direction = entry["amount"][pick], flipped
                 else:
-                    amount = np.maximum(np.round(entry["amount"][pick] * rng.uniform(0.02, 0.4, k), 2), 1.0)
-                    direction = np.where(rng.random(k) < 0.5, orig_dir, flipped).astype(object)
+                    amount = np.maximum(
+                        np.round(entry["amount"][pick] * rng.uniform(0.02, 0.4, k), 2),
+                        1.0,
+                    )
+                    direction = np.where(rng.random(k) < 0.5, orig_dir, flipped).astype(
+                        object
+                    )
                 parts.append(
                     self._part(
                         entry["acct_row"][pick],
@@ -1505,7 +1828,11 @@ class Generator:
                 "reference": cat["reference"],
             }
         )
-        eligible = (cat["tag"] == "") & ~failed & ~np.isin(cat["txn_type"], NON_REVERSIBLE_TYPES)
+        eligible = (
+            (cat["tag"] == "")
+            & ~failed
+            & ~np.isin(cat["txn_type"], NON_REVERSIBLE_TYPES)
+        )
         sel = np.flatnonzero(eligible)
         self.pool.append(
             {
@@ -1521,15 +1848,25 @@ class Generator:
         return df, {"tag": cat["tag"], "lag": cat["lag_days"]}
 
     # ---- daily account / customer changes -----------------------------------------------
-    def _daily_account_changes(self, d: date, cust_frames: list, acct_frames: list) -> None:
+    def _daily_account_changes(
+        self, d: date, cust_frames: list, acct_frames: list
+    ) -> None:
         rng, st, cu = self.rng, self.accounts, self.customers
         live = np.flatnonzero(~st["deleted"] & (st["status"] != "closed"))
-        k = min(int(rng.binomial(int((~st["deleted"]).sum()), SIM.update_rate)), live.size)
+        k = min(
+            int(rng.binomial(int((~st["deleted"]).sum()), SIM.update_rate)), live.size
+        )
         if k:
             idx = np.sort(rng.choice(live, size=k, replace=False))
             u = rng.random(k)
-            kind = np.where(u < 0.35, "status", np.where(u < 0.60, "overdraft", np.where(u < 0.85, "branch", "phone")))
-            od_ok = (st["product_type"][idx] == "current") & (st["currency"][idx] == "KES")
+            kind = np.where(
+                u < 0.35,
+                "status",
+                np.where(u < 0.60, "overdraft", np.where(u < 0.85, "branch", "phone")),
+            )
+            od_ok = (st["product_type"][idx] == "current") & (
+                st["currency"][idx] == "KES"
+            )
             kind[(kind == "overdraft") & ~od_ok] = "branch"
             changed = []
             for a in idx[kind == "status"]:
@@ -1538,31 +1875,67 @@ class Generator:
                 changed.append(a)
             for a in idx[kind == "overdraft"]:
                 seg = cu.cols["segment"][st.cols["cust_row"][a]]
-                options = [x for x in OVERDRAFT_LEVELS[seg] if x != st.cols["overdraft_limit"][a]]
+                options = [
+                    x
+                    for x in OVERDRAFT_LEVELS[seg]
+                    if x != st.cols["overdraft_limit"][a]
+                ]
                 st.cols["overdraft_limit"][a] = float(rng.choice(options))
                 changed.append(a)
             for a in idx[kind == "branch"]:
-                options = self.branch_codes[self.branch_codes != st.cols["branch_code"][a]]
+                options = self.branch_codes[
+                    self.branch_codes != st.cols["branch_code"][a]
+                ]
                 st.cols["branch_code"][a] = options[int(rng.integers(0, len(options)))]
                 changed.append(a)
             phone_custs = np.unique(st["cust_row"][idx[kind == "phone"]])
             if changed:
                 ch = np.array(sorted(changed))
-                acct_frames.append(cdc_frame(st, list(SPECS["accounts"].columns) + ["account_tier"], ch, "U", format_ts(d, self._intraday(ch.size))))
+                acct_frames.append(
+                    cdc_frame(
+                        st,
+                        list(SPECS["accounts"].columns) + ["account_tier"],
+                        ch,
+                        "U",
+                        format_ts(d, self._intraday(ch.size)),
+                    )
+                )
             if phone_custs.size:
                 lead = rng.choice(["7", "1"], size=phone_custs.size, p=[0.88, 0.12])
-                for c, l, x in zip(phone_custs, lead, rng.integers(0, 100_000_000, phone_custs.size)):
+                for c, l, x in zip(
+                    phone_custs, lead, rng.integers(0, 100_000_000, phone_custs.size)
+                ):
                     cu.cols["phone"][c] = f"+254{l}{int(x):08d}"
-                cust_frames.append(cdc_frame(cu, CUSTOMER_COLS, phone_custs, "U", format_ts(d, self._intraday(phone_custs.size))))
-        cand = np.flatnonzero((st["status"] == "closed") & ~st["deleted"] & ~st["has_loan"])
+                cust_frames.append(
+                    cdc_frame(
+                        cu,
+                        CUSTOMER_COLS,
+                        phone_custs,
+                        "U",
+                        format_ts(d, self._intraday(phone_custs.size)),
+                    )
+                )
+        cand = np.flatnonzero(
+            (st["status"] == "closed") & ~st["deleted"] & ~st["has_loan"]
+        )
         n_del = min(int(rng.poisson(SIM.delete_rate * live.size)), cand.size)
         if n_del:
             gone = np.sort(rng.choice(cand, size=n_del, replace=False))
-            acct_frames.append(cdc_frame(st, list(SPECS["accounts"].columns) + ["account_tier"], gone, "D", format_ts(d, self._intraday(n_del))))
+            acct_frames.append(
+                cdc_frame(
+                    st,
+                    list(SPECS["accounts"].columns) + ["account_tier"],
+                    gone,
+                    "D",
+                    format_ts(d, self._intraday(n_del)),
+                )
+            )
             st["deleted"][gone] = True
 
     # ---- new customers / accounts ----------------------------------------------------------
-    def _daily_new_accounts(self, d: date, cust_frames: list, acct_frames: list, txn_parts: list) -> None:
+    def _daily_new_accounts(
+        self, d: date, cust_frames: list, acct_frames: list, txn_parts: list
+    ) -> None:
         rng, st, cu = self.rng, self.accounts, self.customers
         n_c = int(rng.poisson(self.cust_new_rate))
         n_live = int((~st["deleted"]).sum())
@@ -1574,15 +1947,29 @@ class Generator:
         new_idx = np.empty(0, dtype=int)
         if n_c:
             new_idx = self._create_customers(n_c, format_ts(d, sec_new), snapshot=False)
-            cust_frames.append(cdc_frame(cu, CUSTOMER_COLS, new_idx, "I", format_ts(d, sec_new)))
+            cust_frames.append(
+                cdc_frame(cu, CUSTOMER_COLS, new_idx, "I", format_ts(d, sec_new))
+            )
         n_ex = n_a - n_c
         ex_rows = rng.integers(0, n_before, n_ex) if n_ex else np.empty(0, dtype=int)
         cust_rows = np.concatenate([new_idx, ex_rows]).astype(int)
         is_primary = cu["primary_acct"][cust_rows] < 0
         sec_open = np.concatenate([sec_new, self._intraday(n_ex)]).astype("int64")
-        idx = self._create_accounts(cust_rows, is_primary, format_ts(d, sec_open), snapshot=False)
-        acct_frames.append(cdc_frame(st, list(SPECS["accounts"].columns) + ["account_tier"], idx, "I", format_ts(d, sec_open)))
-        kes = np.maximum(np.round(rng.lognormal(8.5, 1.0, n_a) * st["segf"][idx], 0), 100.0)
+        idx = self._create_accounts(
+            cust_rows, is_primary, format_ts(d, sec_open), snapshot=False
+        )
+        acct_frames.append(
+            cdc_frame(
+                st,
+                list(SPECS["accounts"].columns) + ["account_tier"],
+                idx,
+                "I",
+                format_ts(d, sec_open),
+            )
+        )
+        kes = np.maximum(
+            np.round(rng.lognormal(8.5, 1.0, n_a) * st["segf"][idx], 0), 100.0
+        )
         chan = np.where(rng.random(n_a) < 0.6, "branch", "mobile app").astype(object)
         txn_parts.append(
             self._part(
@@ -1592,13 +1979,17 @@ class Generator:
                 chan,
                 np.full(n_a, "OPENING_DEPOSIT", dtype=object),
                 self._counterparties(np.full(n_a, "OPENING_DEPOSIT", dtype=object)),
-                np.char.add("OPN", random_codes(rng, n_a, 7).astype(str)).astype(object),
+                np.char.add("OPN", random_codes(rng, n_a, 7).astype(str)).astype(
+                    object
+                ),
                 post_sec=np.minimum(sec_open + rng.integers(60, 3600, n_a), 86_399),
             )
         )
 
     # ---- loans ---------------------------------------------------------------------------
-    def _daily_loans(self, d: date, loan_frames: list, txn_parts: list) -> Optional[pd.DataFrame]:
+    def _daily_loans(
+        self, d: date, loan_frames: list, txn_parts: list
+    ) -> Optional[pd.DataFrame]:
         rng, ls, st = self.rng, self.loans, self.accounts
         S = ls.cols
         changed: List[int] = []
@@ -1617,19 +2008,34 @@ class Generator:
                 pay_txn.append((a, round(amount, 2), sec))
 
         def close(li: int) -> None:
-            S["status"][li], S["outstanding"][li], S["days_past_due"][li] = "closed", 0.0, 0
+            S["status"][li], S["outstanding"][li], S["days_past_due"][li] = (
+                "closed",
+                0.0,
+                0,
+            )
 
-        due = np.flatnonzero((ls["status"] != "closed") & (ls["due_day"] == d.day) & (ls["disb_ord"] < d.toordinal()))
+        due = np.flatnonzero(
+            (ls["status"] != "closed")
+            & (ls["due_day"] == d.day)
+            & (ls["disb_ord"] < d.toordinal())
+        )
         draws = rng.random((due.size, 3))
         for pos, li in enumerate(due):
             u1, u2, _ = draws[pos]
-            status, A, r, out = S["status"][li], S["installment"][li], S["rate"][li], S["outstanding"][li]
+            status, A, r, out = (
+                S["status"][li],
+                S["installment"][li],
+                S["rate"][li],
+                S["outstanding"][li],
+            )
             tenor = S["tenor_months"][li]
             if status == "current":
                 if S["k_paid"][li] >= tenor or out <= 0.005:
                     close(li)
                 elif u1 < SIM.p_miss * S["risk"][li]:
-                    S["status"][li], S["days_past_due"][li] = "overdue", 1 + int(u2 * 30)
+                    S["status"][li], S["days_past_due"][li] = "overdue", 1 + int(
+                        u2 * 30
+                    )
                 else:
                     pay = min(A, out * (1 + r / 1200.0))
                     new_out = apply_payment(out, pay, r)
@@ -1652,7 +2058,11 @@ class Generator:
                         S["k_paid"][li] += 1
                         if out <= 0.005:
                             break
-                    S["outstanding"][li], S["days_past_due"][li], S["status"][li] = out, 0, "current"
+                    S["outstanding"][li], S["days_past_due"][li], S["status"][li] = (
+                        out,
+                        0,
+                        "current",
+                    )
                     record(li, total)
                     if out <= 0.005 or S["k_paid"][li] >= tenor:
                         close(li)
@@ -1674,14 +2084,19 @@ class Generator:
                     close(li)
                     changed.append(li)
         # ad-hoc part-payments (top-ups between instalments); reduce principal, never change status
-        elig = np.flatnonzero(((ls["status"] == "current") | (ls["status"] == "overdue")) & (ls["disb_ord"] < d.toordinal()))
+        elig = np.flatnonzero(
+            ((ls["status"] == "current") | (ls["status"] == "overdue"))
+            & (ls["disb_ord"] < d.toordinal())
+        )
         pick = elig[rng.random(elig.size) < SIM.p_extra_payment]
         shares = rng.uniform(0.2, 1.0, pick.size)
         for li, share in zip(pick, shares):
             pay = round(min(S["installment"][li] * share, S["outstanding"][li]), 2)
             if pay <= 0:
                 continue
-            S["outstanding"][li] = apply_payment(S["outstanding"][li], pay, S["rate"][li])
+            S["outstanding"][li] = apply_payment(
+                S["outstanding"][li], pay, S["rate"][li]
+            )
             record(li, pay)
             if S["outstanding"][li] <= 0.005:
                 close(li)
@@ -1689,10 +2104,16 @@ class Generator:
         if changed:
             ch = np.array(sorted(set(changed)))
             S["outstanding"][ch] = np.round(S["outstanding"][ch], 2)
-            loan_frames.append(cdc_frame(ls, LOAN_COLS, ch, "U", format_ts(d, self._intraday(ch.size))))
-        new_idx = self._create_loans(int(rng.poisson(self.loan_new_rate)), d, snapshot=False)
+            loan_frames.append(
+                cdc_frame(ls, LOAN_COLS, ch, "U", format_ts(d, self._intraday(ch.size)))
+            )
+        new_idx = self._create_loans(
+            int(rng.poisson(self.loan_new_rate)), d, snapshot=False
+        )
         if new_idx.size:
-            loan_frames.append(cdc_frame(ls, LOAN_COLS, new_idx, "I", ls["disbursed_at"][new_idx]))
+            loan_frames.append(
+                cdc_frame(ls, LOAN_COLS, new_idx, "I", ls["disbursed_at"][new_idx])
+            )
             m = new_idx.size
             chan = np.where(rng.random(m) < 0.6, "branch", "mobile app").astype(object)
             txn_parts.append(
@@ -1703,13 +2124,17 @@ class Generator:
                     chan,
                     np.full(m, "LOAN_DISBURSEMENT", dtype=object),
                     self._counterparties(np.full(m, "LOAN_DISBURSEMENT", dtype=object)),
-                    np.char.add("LN", random_codes(rng, m, 8).astype(str)).astype(object),
+                    np.char.add("LN", random_codes(rng, m, 8).astype(str)).astype(
+                        object
+                    ),
                 )
             )
         if pay_txn:
             a_rows = np.array([p[0] for p in pay_txn])
             m = a_rows.size
-            chan = rng.choice(["M-Pesa", "mobile app", "branch"], size=m, p=[0.5, 0.35, 0.15]).astype(object)
+            chan = rng.choice(
+                ["M-Pesa", "mobile app", "branch"], size=m, p=[0.5, 0.35, 0.15]
+            ).astype(object)
             txn_parts.append(
                 self._part(
                     a_rows,
@@ -1718,7 +2143,9 @@ class Generator:
                     chan,
                     np.full(m, "LOAN_REPAYMENT", dtype=object),
                     self._counterparties(np.full(m, "LOAN_REPAYMENT", dtype=object)),
-                    np.char.add("LN", random_codes(rng, m, 8).astype(str)).astype(object),
+                    np.char.add("LN", random_codes(rng, m, 8).astype(str)).astype(
+                        object
+                    ),
                     post_sec=np.array([p[2] for p in pay_txn], dtype="int64"),
                 )
             )
@@ -1737,44 +2164,73 @@ class Generator:
         )
 
     # ---- day-0 snapshot --------------------------------------------------------------------
-    def _snapshot(self, d: date, cust_frames: list, acct_frames: list, loan_frames: list) -> None:
+    def _snapshot(
+        self, d: date, cust_frames: list, acct_frames: list, loan_frames: list
+    ) -> None:
         rng = self.rng
         n_c, n_a = self.n_cust0, self.n_acc0
         created_ago = rng.integers(30, 3650, n_c)
         created_days = np.datetime64(d, "D") - created_ago.astype("timedelta64[D]")
-        cidx = self._create_customers(n_c, format_ts(created_days, self._intraday(n_c)), snapshot=True)
+        cidx = self._create_customers(
+            n_c, format_ts(created_days, self._intraday(n_c)), snapshot=True
+        )
         extra = max(0, n_a - n_c)
         seg = self.customers["segment"]
         w = np.where(seg == "corporate", 3.0, np.where(seg == "SME", 2.0, 1.0))
-        extra_rows = rng.choice(n_c, size=extra, p=w / w.sum()) if extra else np.empty(0, dtype=int)
+        extra_rows = (
+            rng.choice(n_c, size=extra, p=w / w.sum())
+            if extra
+            else np.empty(0, dtype=int)
+        )
         cust_rows = np.concatenate([np.arange(n_c), extra_rows]).astype(int)
-        is_primary = np.concatenate([np.ones(n_c, dtype=bool), np.zeros(extra, dtype=bool)])
+        is_primary = np.concatenate(
+            [np.ones(n_c, dtype=bool), np.zeros(extra, dtype=bool)]
+        )
         ago = np.where(
             is_primary,
             created_ago[cust_rows] - rng.integers(0, 3, cust_rows.size),
             np.floor(created_ago[cust_rows] * rng.random(cust_rows.size)).astype(int),
         )
         ago = np.maximum(ago, 1)
-        opened = format_ts(np.datetime64(d, "D") - ago.astype("timedelta64[D]"), self._intraday(cust_rows.size))
+        opened = format_ts(
+            np.datetime64(d, "D") - ago.astype("timedelta64[D]"),
+            self._intraday(cust_rows.size),
+        )
         aidx = self._create_accounts(cust_rows, is_primary, opened, snapshot=True)
 
         def snap_ts(n):
             return format_ts(d, np.zeros(n, dtype="int64"))
 
-        cust_frames.append(cdc_frame(self.customers, CUSTOMER_COLS, cidx, "I", snap_ts(cidx.size)))
-        acct_frames.append(cdc_frame(self.accounts, list(SPECS["accounts"].columns) + ["account_tier"], aidx, "I", snap_ts(aidx.size)))
+        cust_frames.append(
+            cdc_frame(self.customers, CUSTOMER_COLS, cidx, "I", snap_ts(cidx.size))
+        )
+        acct_frames.append(
+            cdc_frame(
+                self.accounts,
+                list(SPECS["accounts"].columns) + ["account_tier"],
+                aidx,
+                "I",
+                snap_ts(aidx.size),
+            )
+        )
         lidx = self._create_loans(self.n_loan0, d, snapshot=True)
         if lidx.size:
-            loan_frames.append(cdc_frame(self.loans, LOAN_COLS, lidx, "I", snap_ts(lidx.size)))
+            loan_frames.append(
+                cdc_frame(self.loans, LOAN_COLS, lidx, "I", snap_ts(lidx.size))
+            )
 
     # ---- emit ------------------------------------------------------------------------------
     def _label(self, spec: TableSpec, d: date) -> str:
         return f"{spec.name}/dt={d.isoformat()}/{spec.name}_{d:%Y%m%d}.{spec.ext}"
 
     def _empty_frame(self, spec: TableSpec) -> pd.DataFrame:
-        return pd.DataFrame({c: pd.Series([], dtype=object) for c in spec.frame_columns})
+        return pd.DataFrame(
+            {c: pd.Series([], dtype=object) for c in spec.frame_columns}
+        )
 
-    def _log_drift(self, spec, label, d, field_name, drift_type, original, injected) -> None:
+    def _log_drift(
+        self, spec, label, d, field_name, drift_type, original, injected
+    ) -> None:
         self.injector.log(
             "schema_drift",
             d.isoformat(),
@@ -1793,29 +2249,57 @@ class Generator:
         a, b, c = self.cfg.drift_days
         return {"new_column": a, "renamed_column": b, "type_change": c}[drift_type]
 
-    def _apply_drift(self, spec: TableSpec, df: pd.DataFrame, d: date, i: int, label: str) -> pd.DataFrame:
+    def _apply_drift(
+        self, spec: TableSpec, df: pd.DataFrame, d: date, i: int, label: str
+    ) -> pd.DataFrame:
         cfg = self.cfg
         if spec.name == "accounts":
             if cfg.schema_drift and i >= cfg.drift_days[0]:
-                self._log_drift(spec, label, d, "account_tier", "new_column", "<absent>", "account_tier")
+                self._log_drift(
+                    spec,
+                    label,
+                    d,
+                    "account_tier",
+                    "new_column",
+                    "<absent>",
+                    "account_tier",
+                )
             else:
                 df = df.drop(columns=["account_tier"])
         elif spec.name == "loans" and cfg.schema_drift and i >= cfg.drift_days[1]:
             df = df.rename(columns={"rate": "interest_rate"})
-            self._log_drift(spec, label, d, "rate", "renamed_column", "rate", "interest_rate")
-        elif spec.name == "transactions" and cfg.schema_drift and i >= cfg.drift_days[2]:
+            self._log_drift(
+                spec, label, d, "rate", "renamed_column", "rate", "interest_rate"
+            )
+        elif (
+            spec.name == "transactions" and cfg.schema_drift and i >= cfg.drift_days[2]
+        ):
             df = df.copy()
-            df["balance_after"] = [None if (v is None or v != v) else f"{float(v):.2f}" for v in df["balance_after"]]
-            self._log_drift(spec, label, d, "balance_after", "type_change", "number", "string")
+            df["balance_after"] = [
+                None if (v is None or v != v) else f"{float(v):.2f}"
+                for v in df["balance_after"]
+            ]
+            self._log_drift(
+                spec, label, d, "balance_after", "type_change", "number", "string"
+            )
         return df
 
-    def _emit(self, spec: TableSpec, df: Optional[pd.DataFrame], d: date, i: int, sort_cdc: bool = True) -> pd.DataFrame:
+    def _emit(
+        self,
+        spec: TableSpec,
+        df: Optional[pd.DataFrame],
+        d: date,
+        i: int,
+        sort_cdc: bool = True,
+    ) -> pd.DataFrame:
         if df is None or df.empty:
             df = self._empty_frame(spec)
         elif spec.cdc and sort_cdc:
             df = df.sort_values("change_ts", kind="stable").reset_index(drop=True)
         label = self._label(spec, d)
-        df = self.injector.inject(spec, df, d.isoformat(), label, i == self.cfg.days - 1)
+        df = self.injector.inject(
+            spec, df, d.isoformat(), label, i == self.cfg.days - 1
+        )
         if spec.fmt == "parquet":
             df = cast_parquet(spec, df)
         df = self._apply_drift(spec, df, d, i, label)
@@ -1865,10 +2349,23 @@ class Generator:
             detail = (
                 [f"lag_days={int(lag)}" for lag in meta["lag"][sel]]
                 if tag == "late_arrival"
-                else [f"reference={r}" for r in txn_df["reference"].to_numpy(dtype=object)[sel]]
+                else [
+                    f"reference={r}"
+                    for r in txn_df["reference"].to_numpy(dtype=object)[sel]
+                ]
             )
             self.injector.log(
-                "change_simulation", d.isoformat(), "transactions", label, ids[sel], [""] * sel.size, "*", tag, detail, [""] * sel.size, ids[sel]
+                "change_simulation",
+                d.isoformat(),
+                "transactions",
+                label,
+                ids[sel],
+                [""] * sel.size,
+                "*",
+                tag,
+                detail,
+                [""] * sel.size,
+                ids[sel],
             )
 
     def run(self) -> None:
@@ -1887,7 +2384,9 @@ class Generator:
                     "drift_day_indexes": {
                         "new_column(accounts.account_tier)": cfg.drift_days[0],
                         "renamed_column(loans.rate->interest_rate)": cfg.drift_days[1],
-                        "type_change(transactions.balance_after number->string)": cfg.drift_days[2],
+                        "type_change(transactions.balance_after number->string)": cfg.drift_days[
+                            2
+                        ],
                     },
                     "sim_params": SIM.__dict__,
                 },
@@ -1897,21 +2396,45 @@ class Generator:
         for i in range(cfg.days):
             self.simulate_day(i)
             if (i + 1) % 30 == 0 or i + 1 == cfg.days:
-                LOG.info("day %d/%d  rows so far: %s", i + 1, cfg.days, dict(self.row_counts))
+                LOG.info(
+                    "day %d/%d  rows so far: %s", i + 1, cfg.days, dict(self.row_counts)
+                )
         self.injector.close()
-        LOG.info("done in %.1fs | manifest rows: %d | rows written: %s", time.time() - t0, self.injector.total_logged, dict(self.row_counts))
+        LOG.info(
+            "done in %.1fs | manifest rows: %d | rows written: %s",
+            time.time() - t0,
+            self.injector.total_logged,
+            dict(self.row_counts),
+        )
 
 
 # =============================================================================
 # CLI
 # =============================================================================
 def parse_args(argv: Optional[Sequence[str]] = None) -> Config:
-    p = argparse.ArgumentParser(description="Generate seeded synthetic Kenyan core-banking daily batch files.")
+    p = argparse.ArgumentParser(
+        description="Generate seeded synthetic Kenyan core-banking daily batch files."
+    )
     p.add_argument("--seed", type=int, default=42)
-    p.add_argument("--start-date", type=date.fromisoformat, default=date(2025, 1, 1), help="first dt= partition, YYYY-MM-DD (default 2025-01-01)")
+    p.add_argument(
+        "--start-date",
+        type=date.fromisoformat,
+        default=date(2025, 1, 1),
+        help="first dt= partition, YYYY-MM-DD (default 2025-01-01)",
+    )
     p.add_argument("--days", type=int, default=365)
-    p.add_argument("--scale", type=float, default=1.0, help="1.0 = full run (20k customers, 30k accounts, ~3M txns); 0.05 = dev")
-    p.add_argument("--defect-rate", type=float, default=0.02, help="base messiness rate; per-defect rates are multiples of it (1%%-5%% at default)")
+    p.add_argument(
+        "--scale",
+        type=float,
+        default=1.0,
+        help="1.0 = full run (20k customers, 30k accounts, ~3M txns); 0.05 = dev",
+    )
+    p.add_argument(
+        "--defect-rate",
+        type=float,
+        default=0.02,
+        help="base messiness rate; per-defect rates are multiples of it (1%%-5%% at default)",
+    )
     p.add_argument(
         "--rate",
         action="append",
@@ -1920,7 +2443,9 @@ def parse_args(argv: Optional[Sequence[str]] = None) -> Config:
         help=f"override one defect rate, repeatable. Types: {', '.join(DEFECT_MULTIPLIERS)}",
     )
     p.add_argument("--out-dir", type=Path, default=Path("./out"))
-    p.add_argument("--no-schema-drift", action="store_true", help="disable schema drift")
+    p.add_argument(
+        "--no-schema-drift", action="store_true", help="disable schema drift"
+    )
     p.add_argument(
         "--drift-days",
         type=int,
@@ -1928,7 +2453,9 @@ def parse_args(argv: Optional[Sequence[str]] = None) -> Config:
         metavar=("NEWCOL", "RENAME", "TYPE"),
         help="day indexes for new column / rename / type change (default 40%%/60%%/80%% of --days)",
     )
-    p.add_argument("--force", action="store_true", help="overwrite a non-empty --out-dir")
+    p.add_argument(
+        "--force", action="store_true", help="overwrite a non-empty --out-dir"
+    )
     p.add_argument("-v", "--verbose", action="store_true")
     a = p.parse_args(argv)
     if a.days < 1 or a.scale <= 0 or not 0.0 <= a.defect_rate <= 1.0:
@@ -1945,8 +2472,15 @@ def parse_args(argv: Optional[Sequence[str]] = None) -> Config:
         p.error(str(exc))
     if (a.out_dir / "defects_manifest.csv").exists() and not a.force:
         p.error(f"{a.out_dir} already holds a run; pass --force to overwrite")
-    drift = tuple(a.drift_days) if a.drift_days else (int(a.days * 0.4), int(a.days * 0.6), int(a.days * 0.8))
-    logging.basicConfig(level=logging.DEBUG if a.verbose else logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
+    drift = (
+        tuple(a.drift_days)
+        if a.drift_days
+        else (int(a.days * 0.4), int(a.days * 0.6), int(a.days * 0.8))
+    )
+    logging.basicConfig(
+        level=logging.DEBUG if a.verbose else logging.INFO,
+        format="%(asctime)s %(levelname)s %(message)s",
+    )
     return Config(
         seed=a.seed,
         start_date=a.start_date,
