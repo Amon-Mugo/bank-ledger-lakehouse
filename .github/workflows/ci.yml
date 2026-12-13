@@ -1,0 +1,126 @@
+name: CI
+
+on :
+  pull_request:
+    branches: [main]
+  
+  push: 
+    branches: [main]
+
+permissions:
+  contents: read
+
+env:
+  PYTHON_VERSION: "3.12"
+  JAVA_VERSION : "17"
+  AWS_REGION : "us-east-1"
+
+
+jobs:
+  lint-and-test:
+    name: Lint and Test
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: requirements.txt
+      
+      - name: Set up Java
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: ${{ env.JAVA_VERSION }}
+      
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Lint with Flake8
+        run: flake8 generator/ spark/ jobs/ tests/ demos/ --max-line-length 150
+      
+      - name: Check  format with black
+        run : black --check generator/ spark/ jobs/ tests/ demos/
+
+      - name: Generate dev data
+        run: python generator/gen_core_banking.py --seed 42 --scale 0.05 --days 365 --out-dir data/out_dev
+
+      - name: Build bronze and silver tables
+        env:
+          PYTHONPATH: ${{ github.workspace }}
+          SPARK_LOCAL_IP: 127.0.0.1
+        run: |
+          python jobs/bronze_ingest.py
+          python jobs/silver_branches.py
+          python jobs/silver_customers.py
+          python jobs/silver_accounts.py
+          python jobs/silver_transactions.py
+          python jobs/silver_loans.py
+          python jobs/silver_loan_repayments.py
+
+      - name: Run tests
+        env: 
+          PYTHONPATH: ${{ github.workspace }}
+          SPARK_LOCAL_IP: 127.0.0.1
+        run : pytest tests/ -v
+
+  terraform-plan:
+    name: Terraform Plan
+    runs-on : ubuntu-24.04
+    needs: lint-and-test
+    permissions:
+      id-token: write
+      contents: read
+    steps: 
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Set up Terraform
+        uses: hashicorp/setup-terraform@v3
+        with: 
+          terraform_version: "1.17.2"
+          terraform_wrapper: "false"
+      
+      - name: Terraform fmt Check
+        run: terraform  -chdir=terraform fmt -check -recursive
+      
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with: 
+          role-to-assume: ${{ secrets.AWS_CI_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+      
+      - name: Terraform Init
+        run: |
+          terraform -chdir=terraform init -input=false
+      
+      - name: Terraform Validate
+        run : terraform -chdir=terraform validate
+
+      - name : Terraform plan
+        run : terraform -chdir=terraform plan -input=false -no-color
+           
+  hadolint:
+    name: Hadolint
+    runs-on: ubuntu-24.04
+    steps :
+      - name: Checkout
+        uses: actions/checkout@v5
+      
+      - name: Lint EMR Dockerfile
+        uses: hadolint/hadolint-action@v3.1.0
+        with: 
+          dockerfile: docker/emr/Dockerfile
+          failure-threshold: warning
+
+
+
+
+        
+
