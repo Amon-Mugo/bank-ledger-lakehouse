@@ -8,6 +8,9 @@ from spark.quarantine import QUARANTINE_TABLE
 
 REJECT_DEFECT_TYPES = ("null_required", "orphan_fk", "test_record")
 CASCADE_REJECT_REASON = "orphan_customer_id"
+BRANCH_REJECT_REASON = "orphan_branch_code"
+BRANCH_TABLE = "lakehouse.silver.branches"
+CASCADE_REJECT_REASONS = (CASCADE_REJECT_REASON, BRANCH_REJECT_REASON)
 
 
 def _distinct_values(frame: DataFrame, column: str) -> set[str]:
@@ -35,7 +38,7 @@ def test_every_manifest_reject_is_quarantined(
     assert not missing, f"manifest rejects missing from quarantine: {sorted(missing)}"
 
 
-def test_extra_quarantined_keys_are_customer_cascades(
+def test_extra_quarantined_keys_are_cascades(
     spark: SparkSession, manifest: DataFrame
 ) -> None:
     extra_keys = _distinct_values(
@@ -44,14 +47,16 @@ def test_extra_quarantined_keys_are_customer_cascades(
     extras = _quarantine_for(spark, SOURCE_NAME).filter(
         F.col("entity_key").isin(*extra_keys)
     )
-    wrong_reason = extras.filter(F.col("reject_reason") != CASCADE_REJECT_REASON)
+    wrong_reason = extras.filter(~F.col("reject_reason").isin(*CASCADE_REJECT_REASONS))
     assert wrong_reason.count() == 0, (
         wrong_reason.select("entity_key", "reject_reason").limit(10).collect()
     )
 
-    extra_customers = extras.select(
-        F.get_json_object("raw_record", "$.customer_id").alias("customer_id")
-    ).distinct()
+    extra_customers = (
+        extras.filter(F.col("reject_reason") == CASCADE_REJECT_REASON)
+        .select(F.get_json_object("raw_record", "$.customer_id").alias("customer_id"))
+        .distinct()
+    )
     rejected_customers = (
         _quarantine_for(spark, "customers")
         .select(F.col("entity_key").alias("customer_id"))
@@ -62,6 +67,14 @@ def test_extra_quarantined_keys_are_customer_cascades(
     leaked = extra_customers.join(silver_customers, "customer_id", "left_semi")
     assert unexplained.count() == 0, unexplained.limit(10).collect()
     assert leaked.count() == 0, leaked.limit(10).collect()
+    extra_branches = (
+        extras.filter(F.col("reject_reason") == BRANCH_REJECT_REASON)
+        .select(F.get_json_object("raw_record", "$.branch_code").alias("branch_code"))
+        .distinct()
+    )
+    silver_branches = spark.table(BRANCH_TABLE).select("branch_code").distinct()
+    leaked_branches = extra_branches.join(silver_branches, "branch_code", "left_semi")
+    assert leaked_branches.count() == 0, leaked_branches.limit(10).collect()
 
 
 def test_test_records_never_reach_silver(spark: SparkSession) -> None:
