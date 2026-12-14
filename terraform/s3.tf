@@ -139,6 +139,19 @@ resource "aws_s3_bucket_lifecycle_configuration" "bank_ledger_lakehouse_curated"
     }
   }
   rule {
+    id     = "athena-results-expiry"
+    status = "Enabled"
+    filter {
+      prefix = "athena-results/"
+    }
+    expiration {
+      days = 7
+    }
+    noncurrent_version_expiration {
+      noncurrent_days = 7
+    }
+  }
+  rule {
     id     = "emr-logs-expiry"
     status = "Enabled"
     filter {

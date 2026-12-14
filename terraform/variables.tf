@@ -68,3 +68,9 @@ variable "glue_database_name" {
   type        = string
   default     = "bank_ledger_lakehouse_glue_database"
 }
+
+variable "athena_workgroup_name" {
+  description = "Name of the Athena workgroup used by dbt and Airflow"
+  type        = string
+  default     = "bank-ledger-lakehouse-athena-workgroup"
+}
