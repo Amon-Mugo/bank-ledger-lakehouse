@@ -187,10 +187,10 @@ resource "aws_iam_policy" "bank_ledger_lakehouse_emr_glue_access" {
             "glue:GetDatabase",
             "glue:GetDatabases",
           ]
-          Resource = [
+          Resource = concat([
             "arn:aws:glue:*:${data.aws_caller_identity.current.account_id}:catalog",
             "arn:aws:glue:*:${data.aws_caller_identity.current.account_id}:database/${var.glue_database_name}",
-          ]
+          ], [for name in var.glue_database_names : "arn:aws:glue:*:${data.aws_caller_identity.current.account_id}:database/${name}"])
         },
         {
           Effect = "Allow"
@@ -201,11 +201,11 @@ resource "aws_iam_policy" "bank_ledger_lakehouse_emr_glue_access" {
             "glue:GetTables",
             "glue:UpdateTable"
           ]
-          Resource = [
+          Resource = concat([
             "arn:aws:glue:*:${data.aws_caller_identity.current.account_id}:catalog",
             "arn:aws:glue:*:${data.aws_caller_identity.current.account_id}:database/${var.glue_database_name}",
             "arn:aws:glue:*:${data.aws_caller_identity.current.account_id}:table/${var.glue_database_name}/*",
-          ]
+          ], [for name in var.glue_database_names : "arn:aws:glue:*:${data.aws_caller_identity.current.account_id}:database/${name}"], [for name in var.glue_database_names : "arn:aws:glue:*:${data.aws_caller_identity.current.account_id}:table/${name}/*"])
         }
       ]
     }

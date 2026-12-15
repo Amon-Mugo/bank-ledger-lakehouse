@@ -25,6 +25,12 @@ resource "aws_emrserverless_application" "bank_ledger_lakehouse_emr" {
     queue_timeout_minutes = 360
   }
 
+  monitoring_configuration {
+    s3_monitoring_configuration {
+      log_uri = "s3://${aws_s3_bucket.bank_ledger_lakehouse_curated.bucket}/emr-logs/"
+    }
+  }
+
   #used for cd pipeline to allow image tag updates
   lifecycle {
     ignore_changes = [image_configuration]
