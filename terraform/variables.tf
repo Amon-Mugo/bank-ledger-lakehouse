@@ -74,3 +74,8 @@ variable "athena_workgroup_name" {
   type        = string
   default     = "bank-ledger-lakehouse-athena-workgroup"
 }
+variable "glue_database_names" {
+  description = "Glue databases, one per Iceberg namespace used by the jobs"
+  type        = list(string)
+  default     = ["bronze", "silver", "quarantine"]
+}
