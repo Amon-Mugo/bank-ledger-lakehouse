@@ -2,7 +2,6 @@
 # muiltiple sources and formats (CSV,jsonl,parquet) orgineizes by partiotion and normalises raw business columns
 
 import argparse  # command line arguments
-from pathlib import Path
 from pyspark.sql import DataFrame, Column, SparkSession
 from pyspark.sql import functions as F
 from spark.session import CATALOG_NAME, build_spark_session
@@ -11,7 +10,7 @@ import logging
 logger = logging.getLogger("bronze_ingest")
 
 BRONZE_NAMESPACE = f"{CATALOG_NAME}.bronze"
-DEFAULT_SOURCE_DIR = Path("data/out_dev")
+DEFAULT_SOURCE_DIR = "data/out_dev"
 
 SOURCE_FORMATS = {
     "branches": "csv",
@@ -30,7 +29,7 @@ def _parse_args() -> argparse.Namespace:
     )
     # used to initiate the cli arguments
 
-    parser.add_argument("--source-dir", type=Path, default=DEFAULT_SOURCE_DIR)
+    parser.add_argument("--source-dir", default=DEFAULT_SOURCE_DIR)
     parser.add_argument("--warehouse", default=None)
     parser.add_argument(
         "--tables",
@@ -42,7 +41,7 @@ def _parse_args() -> argparse.Namespace:
 
 
 # used in reading and casting raw partitions
-def _read_partition(spark: SparkSession, fmt: str, path: Path) -> DataFrame:
+def _read_partition(spark: SparkSession, fmt: str, path: str) -> DataFrame:
 
     if fmt == "csv":
         df = spark.read.option("header", "true").csv(str(path))
@@ -106,16 +105,28 @@ def _write_partition(spark: SparkSession, table: str, df: DataFrame) -> None:
     df.select(_table_columns(spark, table, df)).writeTo(table).overwritePartitions()
 
 
+# lists the dt= partition folders of a table on local disk or s3
+def _list_partitions(spark: SparkSession, source_dir: str, table: str) -> list[str]:
+    # sourec_dir is the folder directory
+    base = source_dir.removesuffix("/")
+    pattern = spark._jvm.org.apache.hadoop.fs.Path(f"{base}/{table}/dt=*")
+    # uses the hadoop vm to understand the file global path
+    fs = pattern.getFileSystem(spark._jsc.hadoopConfiguration())
+    # uses the file system configs to interract with the data inside the file paths
+    statuses = fs.globStatus(pattern) or []
+    # finds file system entries and falls back if empty
+
+    return sorted(status.getPath().toString() for status in statuses)
+
+
 # used to orchestrate all data partitions for a single source table form row source into the Bronze Iceberg table
 # extratcs date stings and reads and row stings
-def ingestion_table(
-    spark: SparkSession, source_dir: Path, table: str, fmt: str
-) -> None:
+def ingestion_table(spark: SparkSession, source_dir: str, table: str, fmt: str) -> None:
 
-    partitions = sorted((source_dir / table).glob("dt=*"))
+    partitions = _list_partitions(spark, source_dir, table)
     # builds a path for the the data neeeded and looks for the dt forlders
     for partition in partitions:
-        dt = partition.name.split("=", 1)[1]
+        dt = partition.rsplit("/", 1)[-1].split("=", 1)[1]
         # extracts only the date form dt folder
         df = _with_metadata(_read_partition(spark, fmt, partition), dt)
         _write_partition(spark, f"{BRONZE_NAMESPACE}.{table}", df)
