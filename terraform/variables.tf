@@ -77,5 +77,5 @@ variable "athena_workgroup_name" {
 variable "glue_database_names" {
   description = "Glue databases, one per Iceberg namespace used by the jobs"
   type        = list(string)
-  default     = ["bronze", "silver", "quarantine"]
+  default     = ["bronze", "silver", "quarantine", "gold"]
 }

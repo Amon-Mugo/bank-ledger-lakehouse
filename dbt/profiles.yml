@@ -1,0 +1,12 @@
+bank_ledger_lakehouse:
+  target: prod
+  outputs:
+    prod:
+      type: athena
+      region_name: us-east-1
+      database: awsdatacatalog
+      schema: gold
+      work_group: bank-ledger-lakehouse-athena-workgroup
+      s3_staging_dir: s3://bank-ledger-lakehouse-curated-amon/athena-results/
+      s3_data_dir: s3://bank-ledger-lakehouse-curated-amon/gold/
+      threads: 4

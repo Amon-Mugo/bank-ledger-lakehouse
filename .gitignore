@@ -35,3 +35,6 @@ airflow/.env
 .idea/
 .DS_Store
 build/
+dbt/target/
+dbt/logs/
+dbt/dbt_packages/
