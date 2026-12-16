@@ -1,0 +1,12 @@
+version: 2
+sources:
+  - name: silver
+    description: Cleaned Iceberg tables written by six EMR silver jobs
+    schema: silver
+    tables:
+      - name: accounts
+      - name: branches
+      - name: customers
+      - name: loan_payments
+      - name: loans
+      - name: transactions
