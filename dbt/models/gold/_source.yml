@@ -7,6 +7,6 @@ sources:
       - name: accounts
       - name: branches
       - name: customers
-      - name: loan_payments
+      - name: loan_repayments
       - name: loans
       - name: transactions
