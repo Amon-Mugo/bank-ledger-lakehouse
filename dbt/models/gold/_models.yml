@@ -1,0 +1,90 @@
+version: 2
+
+models:
+  - name: dim_branches
+    description: One row per branch
+    columns:
+      - name: branch_code
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_customers
+    description: One row per customer, latest change, no direct identifiers
+    columns:
+      - name: customer_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_accounts
+    description: One row per account, current SCD2 version
+    columns:
+      - name: account_id
+        data_tests:
+          - unique
+          - not_null
+      - name: customer_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_customers')
+                field: customer_id
+              config:
+                severity: warn
+      - name: branch_code
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_branches')
+                field: branch_code
+              config:
+                severity: warn
+
+  - name: facts_transactions
+    description: One row per transaction
+    columns:
+      - name: txn_id
+        data_tests:
+          - unique
+          - not_null
+      - name: account_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_accounts')
+                field: account_id
+              config:
+                severity: warn
+
+  - name: fact_loans
+    description: One row per loan, current SCD2 version
+    columns:
+      - name: loan_id
+        data_tests:
+          - unique
+          - not_null
+      - name: customer_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_customers')
+                field: customer_id
+              config:
+                severity: warn
+
+  - name: fact_loan_repayments
+    description: One row per loan repayment
+    columns:
+      - name: repayment_id
+        data_tests:
+          - unique
+          - not_null
+      - name: loan_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('fact_loans')
+                field: loan_id
+              config:
+                severity: warn
